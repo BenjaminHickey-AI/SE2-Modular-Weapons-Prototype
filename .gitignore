@@ -1,0 +1,38 @@
+# .NET build, test, and packaging output
+[Bb]in/
+[Oo]bj/
+artifacts/
+dist/
+TestResults/
+coverage/
+*.trx
+*.nupkg
+*.snupkg
+packages/
+
+# Local IDE and OS state
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+*.DotSettings.user
+Thumbs.db
+.DS_Store
+
+# PrototypeEngineers machine settings, local research, and runtime files
+Game2Dir.local.props
+steam-path.txt
+api-cache/
+local-discoveries.md
+[Dd]ecompiled/
+Game2/
+GameData/
+[Ss]aves/
+*.log
+
+# Compiled binaries and symbols, including game assemblies
+*.[dD][lL][lL]
+*.[eE][xX][eE]
+*.[pP][dD][bB]
