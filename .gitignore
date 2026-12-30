@@ -106,3 +106,10 @@ GameData/
 *.[dD][lL][lL]
 *.[eE][xX][eE]
 *.[pP][dD][bB]
+
+# The README's turret demo is the only published file under docs.
+!/docs/
+/docs/*
+!/docs/media/
+/docs/media/*
+!/docs/media/MSW-T100.gif
