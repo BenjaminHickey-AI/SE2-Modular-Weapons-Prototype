@@ -1,4 +1,4 @@
-﻿using Keen.VRage.Core;
+using Keen.VRage.Core;
 using Keen.VRage.Core.Plugins;
 using Keen.VRage.Library.Utils;
 using SE2Core;
@@ -12,6 +12,7 @@ public class ModularShipWeaponsPlugin : IPlugin, IDisposable
     private bool _installed;
     private int _tickQueued;
     private volatile bool _disposed;
+    private int _closing;
 
     public ModularShipWeaponsPlugin(PluginHost host)
     {
@@ -19,7 +20,8 @@ public class ModularShipWeaponsPlugin : IPlugin, IDisposable
         // a bootstrapper process too, long before the engine or Avalonia exist. Never patch,
         // bind ports or touch game/Avalonia types here.
         Log.Init("ModularShipWeapons");
-        Log.Write("Plugin loaded.");
+        var plugin=typeof(ModularShipWeaponsPlugin).Assembly;
+        Log.Write($"Plugin loaded. MSW 3C.1 recoil build=0.1.3.5 path={plugin.Location} module={plugin.ManifestModule.ModuleVersionId}");
         _timer = new Timer(_ => Pump(), null, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(1));
     }
 
@@ -49,7 +51,16 @@ public class ModularShipWeaponsPlugin : IPlugin, IDisposable
                             return;
                         var previous = Sessions.Client;
                         try { Sessions.Refresh(); }
-                        catch (Exception ex) { Log.Write($"Session refresh failed: {ex.Message}"); return; }
+                        catch (Exception ex) { Game.OfflineWorld.Clear(); Log.Write($"Session refresh failed: {ex.Message}"); return; }
+                        if(!ReferenceEquals(previous,Sessions.Client))
+                        {
+                            Game.ShotVisuals.Clear();
+                            if(previous!=null) Game.GunnerHud.Clear(detach:true);
+                        }
+                        Game.OfflineWorld.Refresh();
+                        if (Game.ContentRegistration.TurretRequested) Game.BarrelStore.RefreshWorld();
+                        Game.LiveGrid.Publish();
+                        Game.WeaponClient.Publish();
                         if (!_notice.Initialized || !ReferenceEquals(previous, Sessions.Client))
                             Game.Hooks.Main?.Run(_notice.OnSessionChanged);
                     });
@@ -60,13 +71,20 @@ public class ModularShipWeaponsPlugin : IPlugin, IDisposable
         {
             Log.Write($"Pump error: {ex.Message}");
         }
+        Game.LiveGrid.Poll();
+        if (Game.ContentRegistration.TurretRequested) Game.TurretCommands.ReadRequest();
         Log.Flush();
     }
 
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _closing, 1) != 0) return;
         _disposed = true;
-        _timer.Dispose();
+        _timer.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        Game.OfflineWorld.Clear();
+        Game.ShotVisuals.Clear();
+        Game.WeaponClient.Close();
+        if (Game.LiveGrid.Close()) Game.Shutdown.Unpatch();
         try { _notice.Close(); }
         finally { Log.Close(); }
     }

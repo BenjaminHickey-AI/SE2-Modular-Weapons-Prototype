@@ -2,7 +2,7 @@
 #   ModularShipWeapons.dll, 0Harmony.dll, launch.cmd (double-click), launch.ps1, find-game.ps1, README.md, 0Harmony-LICENSE.txt,
 #   built-for.txt (the game build it was compiled against - the launcher won't pick an older one)
 # Output: dist\ModularShipWeapons_v<version>.zip
-param([string]$Version = "0.1.0")
+param([string]$Version)
 $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
 $name = "ModularShipWeapons"
@@ -10,12 +10,14 @@ $name = "ModularShipWeapons"
 dotnet build $repo -c Release --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "Release build failed" }
 
+if (!$Version) { $Version = (Get-Item (Join-Path $repo "bin\Release\$name.dll")).VersionInfo.FileVersion }
 $dist = Join-Path $repo "dist"
 $stage = Join-Path $dist "stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 Copy-Item (Join-Path $repo "bin\Release\$name.dll") $stage
+Copy-Item (Join-Path $repo "bin\Release\MSW.Core.dll") $stage
 Copy-Item (Join-Path $repo "bin\Release\0Harmony.dll") $stage
 Copy-Item (Join-Path $repo "tools\launch.cmd") $stage
 Copy-Item (Join-Path $repo "tools\launch.ps1") $stage

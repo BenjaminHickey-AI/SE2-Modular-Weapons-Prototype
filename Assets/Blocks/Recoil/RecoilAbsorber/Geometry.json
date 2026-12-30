@@ -1,0 +1,40 @@
+{
+    "RecoilAbsorber": {
+        "size": [
+            8,
+            4,
+            2
+        ],
+        "boxes": [
+            [
+                0,
+                0,
+                0,
+                8,
+                4,
+                2
+            ]
+        ],
+        "cellMeters": 0.25,
+        "lengthAxis": "X",
+        "supportFaces": [
+            "+Z",
+            "-Z",
+            "+Y",
+            "-Y"
+        ],
+        "patchPerSpine": [
+            4,
+            2
+        ],
+        "broadTransverseStarts": [
+            0,
+            1,
+            2
+        ],
+        "narrowTransverseStarts": [
+            0
+        ],
+        "requiredConsecutiveSpines": 2
+    }
+}

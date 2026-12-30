@@ -1,10 +1,11 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <!-- The game runs on .NET 9. A newer SDK (10.x) builds this fine. -->
     <Title>Modular Ship Weapons</Title>
     <Authors>Benjamin Hickey</Authors>
     <Version>0.1.0</Version>
+    <FileVersion>0.1.4.13</FileVersion>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -68,6 +69,42 @@
   <Import Project="SE2Core\SE2Core.targets" Condition="Exists('SE2Core\SE2Core.targets')" />
 
   <ItemGroup>
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/Reinforcement/Runtime/Reinforcement.mswm" LogicalName="MSW.Reinforcement.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/TraverseDrive/Runtime/TraverseDrive.mswm" LogicalName="MSW.TraverseDrive.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/ElevationDrive/Runtime/ElevationDrive.mswm" LogicalName="MSW.ElevationDrive.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/Stabilizer/Runtime/Stabilizer.mswm" LogicalName="MSW.Stabilizer.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/RecoilDamper/Runtime/RecoilDamper.mswm" LogicalName="MSW.RecoilDamper.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/BarrelExtension/Runtime/BarrelExtension.mswm" LogicalName="MSW.BarrelExtension.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/ThermalJacket/Runtime/ThermalJacket.mswm" LogicalName="MSW.ThermalJacket.mswm" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/FireControlComputer/Runtime/FireControlComputer.mswm" LogicalName="MSW.FireControlComputer.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/FireControlComputer/Icon.png" LogicalName="MSW.Icons.FireControlComputer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Assets/Blocks/Cooling/CoolantPump/Runtime/Pump.mswm" LogicalName="MSW.Pump.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Recoil/RecoilAbsorber/Runtime/RecoilAbsorber.mswm" LogicalName="MSW.RecoilAbsorber.mswm" />
+    <EmbeddedResource Include="../Assets/Items/Ammunition/AP/Icon.png" LogicalName="MSW.Icons.AmmoAP.png" />
+    <EmbeddedResource Include="../Assets/Items/Ammunition/HE/Icon.png" LogicalName="MSW.Icons.AmmoHE.png" />
+    <EmbeddedResource Include="../Assets/Items/Ammunition/Tracer/Icon.png" LogicalName="MSW.Icons.AmmoTracer.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/BarrelExtension/Icon.png" LogicalName="MSW.Icons.BarrelExtension.png" />
+    <EmbeddedResource Include="../Assets/Shared/MSW-Icons/Category.png" LogicalName="MSW.Icons.Category.png" />
+    <EmbeddedResource Include="../Assets/Shared/Steam/Runtime/Steam.dds" LogicalName="MSW.Steam.dds" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/ElevationDrive/Icon.png" LogicalName="MSW.Icons.ElevationDrive.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Feeding/Autoloader2m/Icon.png" LogicalName="MSW.Icons.Loader100.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Feeding/Magazine/Icon.png" LogicalName="MSW.Icons.MagazineDeep.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Spines/Primary/Icon.png" LogicalName="MSW.Icons.PrimarySpine.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Cooling/CoolantPump/Icon.png" LogicalName="MSW.Icons.Pump.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Recoil/RecoilAbsorber/Icon.png" LogicalName="MSW.Icons.RecoilAbsorber.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/RecoilDamper/Icon.png" LogicalName="MSW.Icons.RecoilDamper.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/Reinforcement/Icon.png" LogicalName="MSW.Icons.Reinforcement.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Spines/Secondary/Icon.png" LogicalName="MSW.Icons.SecondarySpine.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/Stabilizer/Icon.png" LogicalName="MSW.Icons.Stabilizer.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Icon.png" LogicalName="MSW.Icons.T100.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/ThermalJacket/Icon.png" LogicalName="MSW.Icons.ThermalJacket.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Upgrades/TraverseDrive/Icon.png" LogicalName="MSW.Icons.TraverseDrive.png" />
+    <EmbeddedResource Include="../Assets/Blocks/Spines/Primary/Runtime/Primary.mswm" LogicalName="MSW.Spine.mswm" />
+    <ProjectReference Include="..\MSW.Core\MSW.Core.csproj" />
     <PackageReference Include="Lib.Harmony" Version="2.3.6" />
   </ItemGroup>
 
@@ -81,5 +118,88 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Runtime/Cradle.mswm" LogicalName="MSW.T100.Cradle.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Runtime/Tube100.mswm" LogicalName="MSW.T100.Tube100.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Runtime/Tube50.mswm" LogicalName="MSW.T100.Tube50.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Runtime/Ring.mswm" LogicalName="MSW.T100.Ring.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Turrets/T100/Runtime/Housing.mswm" LogicalName="MSW.T100.Housing.mswm" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Assets/Blocks/Spines/Secondary/Runtime/Secondary.mswm" LogicalName="MSW.SecondarySpine.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Feeding/Autoloader2m/Runtime/Loader.mswm" LogicalName="MSW.Loader100.mswm" />
+    <EmbeddedResource Include="../Assets/Blocks/Feeding/Magazine/Runtime/Magazine.mswm" LogicalName="MSW.Magazine.mswm" />
+
+  </ItemGroup>
+  <!-- Preserve compiler-generated partial member numbers and the Phase 0 caller map.
+       New source files still participate through the normal SDK glob. -->
+  <ItemGroup>
+    <LegacyGameSource Include="Game\Content\AmmoDefinition.cs" />
+    <LegacyGameSource Include="Game\Client\BarrelStore.cs" />
+    <LegacyGameSource Include="Game\Server\BlastTargets.cs" />
+    <LegacyGameSource Include="Game\Server\Combat.cs" />
+    <LegacyGameSource Include="Game\Content\CompoundPhysics.cs" />
+    <LegacyGameSource Include="Game\Server\WeaponServer.cs" />
+    <LegacyGameSource Include="Game\Server\CycleStore.cs" />
+    <LegacyGameSource Include="Game\Content\DefinitionTexts.cs" />
+    <LegacyGameSource Include="Game\Diagnostics\Diagnostics.cs" />
+    <LegacyGameSource Include="Game\Server\Firing.cs" />
+    <LegacyGameSource Include="Game\Server\RecoilImpulse.cs" />
+    <LegacyGameSource Include="Game\Client\GunnerCamera.cs" />
+    <LegacyGameSource Include="Game\UI\GunnerHud.cs" />
+    <LegacyGameSource Include="Game\Client\GunnerInput.cs" />
+    <LegacyGameSource Include="Game\Client\GunnerSession.cs" />
+    <LegacyGameSource Include="Game\Host\Hooks.cs" />
+    <LegacyGameSource Include="Game\Host\FeatureRoot.cs" />
+    <LegacyGameSource Include="Game\Host\Flags.cs" />
+    <LegacyGameSource Include="Game\Host\Shutdown.cs" />
+    <LegacyGameSource Include="Game\Diagnostics\LiveGrid.cs" />
+    <LegacyGameSource Include="Game\Content\LoaderInventory.cs" />
+    <LegacyGameSource Include="Game\Server\LoaderInventoryRead.cs" />
+    <LegacyGameSource Include="Game\Server\MagazineSave.cs" />
+    <LegacyGameSource Include="Game\Content\MenuCategories.cs" />
+    <LegacyGameSource Include="Game\Content\MenuIcons.cs" />
+    <LegacyGameSource Include="Game\Content\SteamContent.cs" />
+    <LegacyGameSource Include="Game\Client\WeaponClient.cs" />
+    <LegacyGameSource Include="Game\Content\ModuleMounts.cs" />
+    <LegacyGameSource Include="Game\Server\NativeDamage.cs" />
+    <LegacyGameSource Include="Game\UI\NativeSelection.cs" />
+    <LegacyGameSource Include="Game\Host\OfflineWorld.cs" />
+    <LegacyGameSource Include="Game\Client\PanelBridge.cs" />
+    <LegacyGameSource Include="Game\Server\ProjectileFlight.cs" />
+    <LegacyGameSource Include="Game\Server\PumpPower.cs" />
+    <LegacyGameSource Include="Game\Host\RenderOptions.cs" />
+    <LegacyGameSource Include="Game\Server\ShotQuery.cs" />
+    <LegacyGameSource Include="Game\Client\ShotVisuals.cs" />
+    <LegacyGameSource Include="Game\Content\ContentRegistration.cs" />
+    <LegacyGameSource Include="Game\Content\BlockRecipe.cs" />
+    <LegacyGameSource Include="Game\Diagnostics\TurretCommands.cs" />
+    <LegacyGameSource Include="Game\Client\TurretRendering.cs" />
+    <LegacyGameSource Include="Game\Client\WeaponConfiguration.cs" />
+    <LegacyGameSource Include="Game\Content\WeaponMaterials.cs" />
+    <LegacyGameSource Include="Game\UI\WeaponPanel.cs" />
+    <LegacyGameSource Include="Game\Client\Gunner\ControlFrame.cs" />
+    <LegacyGameSource Include="Game\Client\Gunner\BurstDemo.cs" />
+    <LegacyGameSource Include="Game\Client\Gunner\Projection.cs" />
+    <LegacyGameSource Include="Game\Client\Gunner\VisibleGrids.cs" />
+    <LegacyGameSource Include="Game\Link\Gunner\Instruments.cs" />
+    <LegacyGameSource Include="Game\Link\Gunner\Frame.cs" />
+    <LegacyGameSource Include="Game\Server\Gunner\Readings.cs" />
+    <LegacyGameSource Include="Game\UI\Gunner\GunnerDisplay.cs" />
+    <LegacyGameSource Include="Game\UI\Gunner\Brackets.cs" />
+    <LegacyGameSource Include="Game\UI\Gunner\LoaderDisplay.cs" />
+    <LegacyGameSource Include="Game\Link\Effects\VisualMailbox.cs" />
+    <LegacyGameSource Include="Game\Server\Effects\Thermal.cs" />
+    <LegacyGameSource Include="Game\Server\Effects\Armor.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\BarrelThermalVisuals.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\WeaponEffects.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Discharge.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\MuzzleMount.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\VentStream.cs" />
+    <LegacyGameSource Include="Game\UI\Gunner\Foreground.cs" />
+    <OtherSource Include="@(Compile)" Exclude="@(LegacyGameSource)" />
+    <Compile Remove="@(Compile)" />
+    <Compile Include="@(LegacyGameSource);@(OtherSource)" />
+  </ItemGroup>
 </Project>
 

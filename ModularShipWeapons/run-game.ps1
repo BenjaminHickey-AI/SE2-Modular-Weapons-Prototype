@@ -5,7 +5,7 @@
 #   run-game.ps1 -NoBuild   deploy + launch the last build
 # Game folder: the retail Steam install - this machine's Game2Dir.local.props, else found through
 # Steam by tools\find-game.ps1 (then remembered in Game2Dir.local.props).
-param([switch]$NoBuild, [switch]$NoLaunch)
+param([switch]$NoBuild, [switch]$NoLaunch, [switch]$NativePanel, [switch]$TraceCone, [switch]$RetestProfile)
 $ErrorActionPreference = "Stop"
 
 $repo = $PSScriptRoot
@@ -44,12 +44,40 @@ if (-not $NoBuild) {
 
 $built = Join-Path $repo "bin\Debug\$name.dll"
 if (-not (Test-Path $built)) { throw "No build output at $built" }
+$debugDir = Join-Path $repo "bin\Debug"
+& "$repo\check-accuracy-build.ps1" -BuildDirectory $debugDir
 New-Item -ItemType Directory -Force $deployDir | Out-Null
 Copy-Item (Join-Path $repo "bin\Debug\*.dll") $deployDir -Force   # plugin + 0Harmony.dll
 Copy-Item (Join-Path $repo "bin\Debug\*.pdb") $deployDir -Force -ErrorAction SilentlyContinue
+& "$repo\check-accuracy-build.ps1" -BuildDirectory $debugDir -DeployDirectory $deployDir
+if ($RetestProfile) {
+    # Reproduce the supplied project's disposable Creative profile in this deployment only.
+    foreach ($flag in 'stage-a','mesh','preview','spine','modules','t100','loader-inventory','ammo','native-panel') {
+        $flagPath = Join-Path $deployDir "msw-$flag.enabled"
+        if (!(Test-Path -LiteralPath $flagPath)) {
+            Set-Content -LiteralPath $flagPath -Encoding ascii -Value 'MSW 3B.3 disposable Creative only'
+        }
+    }
+}
+if ($TraceCone) {
+    Set-Content -LiteralPath (Join-Path $deployDir 'msw-trace-cone.enabled') -Encoding ascii -Value 'MSW 3B.3 cone diagnostics'
+}
 Write-Host "Deployed: $deployed"
 Write-Host "Plugin log: $env:APPDATA\SpaceEngineers2\ModularShipWeapons\"
 Write-Host "Game log:   $env:APPDATA\SpaceEngineers2\Temp\Logs\"
+
+if ($NativePanel) {
+    if (!(Test-Path "$deployDir\msw-t100.enabled")) { throw "Enable T100 first." }
+    $checks = @("-Configuration","Deploy","-NativePanel")
+    if (Test-Path "$deployDir\msw-loader-inventory.enabled") { $checks += "-Inventory" }
+    if (Test-Path "$deployDir\msw-ammo.enabled") { $checks += "-Ammo" }
+    & pwsh.exe -NoProfile -NonInteractive -File "$repo\check-content.ps1" @checks | Select-String "PASS Native panel|PASS Deploy World"
+    if ($LASTEXITCODE -ne 0) { throw "Native panel preflight failed." }
+    Set-Content -LiteralPath "$deployDir\msw-native-panel.enabled" -Encoding ascii -Value "Native functional definitions - disposable worlds only"
+}
+if (Test-Path "$deployDir\msw-native-panel.enabled") {
+    Write-Warning "Native functional MSW definitions enabled. Use a NEW disposable world or one created with these same flags."
+}
 
 if ($NoLaunch) {
     Write-Host "Not launching. Steam Launch Options alternative:  -plugins:`"$deployed`""

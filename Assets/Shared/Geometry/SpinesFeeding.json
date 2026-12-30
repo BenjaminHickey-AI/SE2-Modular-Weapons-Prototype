@@ -1,0 +1,306 @@
+{
+  "Primary": {
+    "size": [
+      4,
+      4,
+      4
+    ],
+    "boxes": [
+      [
+        1,
+        0,
+        0,
+        2,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        4,
+        2
+      ],
+      [
+        3,
+        0,
+        1,
+        1,
+        4,
+        2
+      ]
+    ],
+    "ports": [
+      {
+        "face": "+X",
+        "role": "BranchStart",
+        "center2": [
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "face": "-X",
+        "role": "BranchStart",
+        "center2": [
+          0,
+          4,
+          4
+        ]
+      },
+      {
+        "face": "+Y",
+        "role": "Primary",
+        "center2": [
+          4,
+          8,
+          4
+        ]
+      },
+      {
+        "face": "-Y",
+        "role": "Primary",
+        "center2": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "face": "+Z",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          4,
+          8
+        ]
+      },
+      {
+        "face": "-Z",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          4,
+          0
+        ]
+      }
+    ]
+  },
+  "Secondary": {
+    "size": [
+      4,
+      4,
+      4
+    ],
+    "boxes": [
+      [
+        0,
+        1,
+        0,
+        4,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        1,
+        4,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        1,
+        4,
+        1,
+        2
+      ]
+    ],
+    "ports": [
+      {
+        "face": "+X",
+        "role": "BranchContinue",
+        "center2": [
+          8,
+          4,
+          4
+        ]
+      },
+      {
+        "face": "-X",
+        "role": "BranchIn",
+        "center2": [
+          0,
+          4,
+          4
+        ]
+      },
+      {
+        "face": "+Y",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          8,
+          4
+        ]
+      },
+      {
+        "face": "-Y",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "face": "+Z",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          4,
+          8
+        ]
+      },
+      {
+        "face": "-Z",
+        "role": "MachineOut",
+        "center2": [
+          4,
+          4,
+          0
+        ]
+      }
+    ]
+  },
+  "Loader": {
+    "size": [
+      4,
+      4,
+      9
+    ],
+    "boxes": [
+      [
+        0,
+        0,
+        1,
+        4,
+        4,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        4,
+        1
+      ]
+    ],
+    "ports": [
+      {
+        "face": "+X",
+        "role": "MagazineSeat",
+        "center2": [
+          8,
+          4,
+          10
+        ]
+      },
+      {
+        "face": "-X",
+        "role": "MagazineSeat",
+        "center2": [
+          0,
+          4,
+          10
+        ]
+      },
+      {
+        "face": "+Y",
+        "role": "MagazineSeat",
+        "center2": [
+          4,
+          8,
+          10
+        ]
+      },
+      {
+        "face": "-Y",
+        "role": "MagazineSeat",
+        "center2": [
+          4,
+          0,
+          10
+        ]
+      },
+      {
+        "face": "+Z",
+        "role": "Supply",
+        "center2": [
+          4,
+          4,
+          18
+        ]
+      },
+      {
+        "face": "-Z",
+        "role": "MachineIn",
+        "center2": [
+          4,
+          4,
+          2
+        ]
+      }
+    ]
+  },
+  "Magazine": {
+    "size": [
+      2,
+      4,
+      8
+    ],
+    "boxes": [
+      [
+        0,
+        0,
+        0,
+        2,
+        4,
+        8
+      ]
+    ],
+    "ports": [
+      {
+        "face": "+Y",
+        "role": "MagazineStack",
+        "center2": [
+          2,
+          8,
+          8
+        ]
+      },
+      {
+        "face": "-Y",
+        "role": "MagazineStack",
+        "center2": [
+          2,
+          0,
+          8
+        ]
+      }
+    ]
+  }
+}

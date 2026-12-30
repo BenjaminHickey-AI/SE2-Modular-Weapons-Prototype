@@ -1,0 +1,21 @@
+[
+  {
+    "name": "FireControlComputer",
+    "cells": [
+      2,
+      2,
+      2
+    ],
+    "ports": [
+      {
+        "role": "RingIn",
+        "face": "+Y",
+        "cell": [
+          0,
+          1,
+          0
+        ]
+      }
+    ]
+  }
+]

@@ -20,8 +20,39 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="Fixtures/Meshes/Marker.mswm" Link="Marker.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/Meshes/MSW-Spine.mswm" Link="MSW-Spine.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Cooling/CoolantPump/Runtime/Pump.mswm" Link="Modules/Pump.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Recoil/RecoilAbsorber/Runtime/RecoilAbsorber.mswm" Link="Modules/RecoilAbsorber.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Shared/Geometry/ModulePorts.json" Link="Modules\ports.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/BarrelExtension/Runtime/BarrelExtension.mswm" Link="Modules\BarrelExtension.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/ElevationDrive/Runtime/ElevationDrive.mswm" Link="Modules\ElevationDrive.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/RecoilDamper/Runtime/RecoilDamper.mswm" Link="Modules\RecoilDamper.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/Reinforcement/Runtime/Reinforcement.mswm" Link="Modules\Reinforcement.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/Stabilizer/Runtime/Stabilizer.mswm" Link="Modules\Stabilizer.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/ThermalJacket/Runtime/ThermalJacket.mswm" Link="Modules\ThermalJacket.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/TraverseDrive/Runtime/TraverseDrive.mswm" Link="Modules\TraverseDrive.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Cradle.mswm" Link="T100\Cradle.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Tube100.mswm" Link="T100\Tube100.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Tube50.mswm" Link="T100\Tube50.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Ring.mswm" Link="T100\Ring.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Housing.mswm" Link="T100\Housing.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/FireControlComputer/Runtime/FireControlComputer.mswm" Link="FireControl/FireControlComputer.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/FireControlComputer/Geometry.json" Link="FireControl/geometry.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/FireControlComputer/ports.json" Link="FireControl/ports.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Upgrades/FireControlComputer/Icon.png" Link="FireControl/FireControlComputer.png" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\MSW.Core\MSW.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup><None Include="../Assets/Blocks/Turrets/T100/Runtime/Housing.mswm" Link="2F/Housing.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Feeding/Autoloader2m/Runtime/Loader.mswm" Link="2F/Loader.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Feeding/Magazine/Runtime/Magazine.mswm" Link="2F/Magazine.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Spines/Primary/Runtime/Primary.mswm" Link="2F/Primary.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Turrets/T100/Runtime/Ring.mswm" Link="2F/Ring.mswm" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Assets/Blocks/Spines/Secondary/Runtime/Secondary.mswm" Link="2F/Secondary.mswm" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup Condition="'$(PreservationTests)' == 'true'">
+    <Compile Remove="Weapon/CycleTests.cs" />
+    <Compile Include="../Verification/Preservation/CycleTests.cs" />
+  </ItemGroup>
 </Project>
 

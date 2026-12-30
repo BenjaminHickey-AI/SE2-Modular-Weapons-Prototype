@@ -1,3 +1,73 @@
+# Public tree: the solution, build and deployment helpers, and required inputs.
+# Keep local instructions, memory, planning, docs, research and build output private.
+/*
+!/.gitignore
+!/README.md
+!/ModularShipWeapons.sln
+!/1-Build-MSW.cmd
+!/2-Check-MSW.cmd
+!/Check-MSW.ps1
+
+# Source projects and the fixtures required by the solution.
+/MSW.Core/**
+/MSW.Tests/**
+!/MSW.Core/
+!/MSW.Tests/
+!/MSW.Core/**/
+!/MSW.Tests/**/
+!/MSW.Core/**/*.cs
+!/MSW.Tests/**/*.cs
+!/MSW.Core/MSW.Core.csproj
+!/MSW.Tests/MSW.Tests.csproj
+!/MSW.Tests/Fixtures/Meshes/*.mswm
+!/Verification/
+/Verification/*
+!/Verification/Preservation/
+/Verification/Preservation/*
+!/Verification/Preservation/CycleTests.cs
+
+# Plugin, Steam discovery, deployment checks, launcher and packaging.
+!/ModularShipWeapons/
+/ModularShipWeapons/**
+!/ModularShipWeapons/.gitignore
+!/ModularShipWeapons/ModularShipWeapons.csproj
+!/ModularShipWeapons/ModularShipWeaponsPlugin.cs
+!/ModularShipWeapons/Game/
+!/ModularShipWeapons/Game/**/
+!/ModularShipWeapons/Game/**/*.cs
+!/ModularShipWeapons/SE2Core/
+!/ModularShipWeapons/SE2Core/*.cs
+!/ModularShipWeapons/SE2Core/SE2Core.targets
+!/ModularShipWeapons/README.md
+!/ModularShipWeapons/deploy.cmd
+!/ModularShipWeapons/run-game.ps1
+!/ModularShipWeapons/check-accuracy-build.ps1
+!/ModularShipWeapons/check-content.ps1
+!/ModularShipWeapons/check-mounts.ps1
+!/ModularShipWeapons/package.ps1
+!/ModularShipWeapons/tools/
+!/ModularShipWeapons/tools/find-game.ps1
+!/ModularShipWeapons/tools/launch.cmd
+!/ModularShipWeapons/tools/launch.ps1
+!/ModularShipWeapons/tools/0Harmony-LICENSE.txt
+
+# Embedded game assets and geometry used by the projects. No authoring files.
+!/Assets/
+/Assets/**
+!/Assets/**/
+!/Assets/**/Runtime/*.mswm
+!/Assets/**/Runtime/*.dds
+!/Assets/**/Icon.png
+!/Assets/Shared/MSW-Icons/Category.png
+!/Assets/Shared/Geometry/SpinesFeeding.json
+!/Assets/Shared/Geometry/ModulePorts.json
+!/Assets/Blocks/Cooling/CoolantPump/Geometry.json
+!/Assets/Blocks/Recoil/RecoilAbsorber/Geometry.json
+!/Assets/Blocks/Upgrades/FireControlComputer/Geometry.json
+!/Assets/Blocks/Upgrades/FireControlComputer/ports.json
+/Assets/**/Source/
+/Assets/**/Preview/
+
 # .NET build, test, and packaging output
 [Bb]in/
 [Oo]bj/
