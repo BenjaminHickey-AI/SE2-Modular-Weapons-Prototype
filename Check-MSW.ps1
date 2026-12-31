@@ -4,7 +4,8 @@ param([string]$LogPath)
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot 'ModularShipWeapons'
 $target = Join-Path $project 'bin\Deploy\ModularShipWeapons.dll'
-$version = '0.1.3.5'
+$version = ([xml](Get-Content -LiteralPath (Join-Path $project 'ModularShipWeapons.csproj') -Raw)).Project.PropertyGroup.FileVersion | Where-Object { $_ } | Select-Object -First 1
+if (!$version) { throw 'Missing plugin file version.' }
 function Show-MswPair([string]$Folder) {
     foreach ($file in 'ModularShipWeapons.dll','MSW.Core.dll') {
         $path = Join-Path $Folder $file
@@ -12,7 +13,7 @@ function Show-MswPair([string]$Folder) {
         $ver = [Diagnostics.FileVersionInfo]::GetVersionInfo($path).FileVersion
         $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
         "$file  version=$ver  SHA256=$hash"
-        if ($ver -ne $version) { "WARNING: $file is not the 3C.1 retest build." }
+        if ($ver -ne $version) { "WARNING: $file should have file version $version." }
     }
 }
 if (!$LogPath) {
@@ -60,10 +61,11 @@ if (!$LogPath) {
 $lines = @(Get-Content -LiteralPath $LogPath -Encoding UTF8)
 $startup = $lines | Where-Object { $_ -match 'Plugin loaded\.' } | Select-Object -First 1
 $startup
-if ($startup -match 'MSW 3C\.1 recoil build=0\.1\.3\.5 path=(.+?) module=') {
-    if ($Matches[1] -ieq $target) { 'PASS: 3C.1 started from this deployment.' }
-    else { 'WARNING: 3C.1 started from a different location.' }
-} elseif ($startup) { 'FAIL: the running plugin lacks the 3C.1 retest marker. Check the launch path and build output before firing.' }
+if ($startup -match 'MSW build=([0-9.]+) path=(.+?) module=') {
+    if ($Matches[1] -ne $version) { "FAIL: expected MSW $version but loaded $($Matches[1])." }
+    elseif ($Matches[2] -ieq $target) { "PASS: MSW $version started from this deployment." }
+    else { "WARNING: MSW $version started from a different location." }
+} elseif ($startup) { 'Legacy startup marker. Verify the deployed file versions and hashes above.' }
 else { 'No plugin startup line found.' }
 $lines | Where-Object { $_ -match 'functional prefabs prepared|MSW icons ready|server dispersion active|T100 barrel stored' } | Select-Object -Last 8
 $shots = @($lines -match 'MSW shot grid=')

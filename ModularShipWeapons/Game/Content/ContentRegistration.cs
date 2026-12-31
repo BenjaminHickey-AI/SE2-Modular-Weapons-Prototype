@@ -75,7 +75,7 @@ internal static partial class ContentRegistration
     {
         if (package == null || setName != "World" || __result == null || __result is Locator) return;
         MenuIcons.Register();
-        __result = new Locator(__result, SteamContent.Register(package));
+        __result = new Locator(__result, MuzzleContent.Register(SteamContent.Register(package)));
         Log.Write("MSW_Content observed World locator.");
     }
 
@@ -95,6 +95,21 @@ internal static partial class ContentRegistration
         {
             var vanilla = await original.GetDefinitionsAsync();
             // Optional visual definitions must not prevent the block catalog loading.
+            if(content.ContainsKey(MuzzleContent.Definitions[0]))
+            {
+                foreach(var key in MuzzleContent.Definitions)
+                {
+                    var template=content[key].Template;
+                    if(!vanilla.ContainsKey(key) && vanilla.ContainsKey(template) &&
+                        !vanilla[template].HasPartials && !vanilla[template].IsPartial &&
+                        vanilla[template].Flags==DefinitionFlags.None)continue;
+                    content=new Dictionary<Guid,BlockRecipe.Item>(content);
+                    foreach(var id in MuzzleContent.Definitions)content.Remove(id);
+                    MuzzleContent.Ready=false;
+                    Log.Write("MSW optional muzzle definitions unavailable");
+                    break;
+                }
+            }
             if(content.ContainsKey(SteamContent.Effect))
             {
                 foreach(var key in SteamContent.Definitions)

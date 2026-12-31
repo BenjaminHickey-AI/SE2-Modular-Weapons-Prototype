@@ -24,7 +24,7 @@ internal static partial class WeaponClient
             internal void Thermal(WeaponEffects effects)
             {
                 detached=effects;
-                heat.Update(effects,Block,Id,tube,layout,basis*Local(Control.Pose.Cradle),Control.Pose,travel,basis);
+                heat.Update(effects,Block,Id,tube,layout,basis*Local(Control.Pose.Cradle));
             }
         }
     }
@@ -43,7 +43,7 @@ internal static partial class ShotVisuals
             .Select(i=>StringId.Get($"MSWPalette{i}")).ToArray();
         internal void ResetGlow(){Array.Clear(finishes);lastGlow=0;}
 
-        internal void Update(WeaponEffects effects,CubeBlockComponent block,int id,ModelEntity tube,BarrelLayout layout,RelativeTransform cradle,T100Pose control,float travel,RelativeTransform basis)
+        internal void Update(WeaponEffects effects,CubeBlockComponent block,int id,ModelEntity tube,BarrelLayout layout,RelativeTransform cradle)
         {
             try
             {
@@ -57,13 +57,9 @@ internal static partial class ShotVisuals
                 Glow(sample,effects,tube);
                 bool external=GunnerCamera.Active==null;
                 var pulse=vents.Observe(sample,external);
-                bool track=effects.Wants(sample.Source);
-                if(!effects.Available || (!track && pulse==VentCycle.Pulse.None) ||
+                if(!effects.Available || pulse==VentCycle.Pulse.None ||
                     block.Grid.Entity.TryGet<WorldTransformComponent>() is not {} motion)return;
                 var grid=motion.WorldTransform;
-                if(track)
-                    effects.Attach(sample.Source,grid*(WorldTransform)(basis*WeaponClient.Local(layout.Socket(control,travel))));
-                if(pulse==VentCycle.Pulse.None)return;
                 var pose=grid*(WorldTransform)cradle;
                 if(!pose.IsValidAndRotationIsNormalized(.002f))return;
                 double dt=sample.Time-priorTime;

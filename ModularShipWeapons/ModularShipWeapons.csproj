@@ -5,7 +5,7 @@
     <Title>Modular Ship Weapons</Title>
     <Authors>Benjamin Hickey</Authors>
     <Version>0.1.0</Version>
-    <FileVersion>0.1.4.13</FileVersion>
+    <FileVersion>0.1.5.6</FileVersion>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -90,6 +90,15 @@
     <EmbeddedResource Include="../Assets/Blocks/Upgrades/BarrelExtension/Icon.png" LogicalName="MSW.Icons.BarrelExtension.png" />
     <EmbeddedResource Include="../Assets/Shared/MSW-Icons/Category.png" LogicalName="MSW.Icons.Category.png" />
     <EmbeddedResource Include="../Assets/Shared/Steam/Runtime/Steam.dds" LogicalName="MSW.Steam.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Core.dds" LogicalName="MSW.Muzzle.Core.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Front.dds" LogicalName="MSW.Muzzle.Front.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Gas.dds" LogicalName="MSW.Muzzle.Gas.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Glow.dds" LogicalName="MSW.Muzzle.Glow.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/PlumeA.dds" LogicalName="MSW.Muzzle.PlumeA.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/PlumeB.dds" LogicalName="MSW.Muzzle.PlumeB.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/PlumeC.dds" LogicalName="MSW.Muzzle.PlumeC.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Smoke.dds" LogicalName="MSW.Muzzle.Smoke.dds" />
+    <EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Spark.dds" LogicalName="MSW.Muzzle.Spark.dds" />
     <EmbeddedResource Include="../Assets/Blocks/Upgrades/ElevationDrive/Icon.png" LogicalName="MSW.Icons.ElevationDrive.png" />
     <EmbeddedResource Include="../Assets/Blocks/Feeding/Autoloader2m/Icon.png" LogicalName="MSW.Icons.Loader100.png" />
     <EmbeddedResource Include="../Assets/Blocks/Feeding/Magazine/Icon.png" LogicalName="MSW.Icons.MagazineDeep.png" />
@@ -132,7 +141,7 @@
 
   </ItemGroup>
   <!-- Preserve compiler-generated partial member numbers and the Phase 0 caller map.
-       New source files still participate through the normal SDK glob. -->
+       Keep Game entries explicit in this order. The SDK glob supplies remaining sources. -->
   <ItemGroup>
     <LegacyGameSource Include="Game\Content\AmmoDefinition.cs" />
     <LegacyGameSource Include="Game\Client\BarrelStore.cs" />
@@ -194,9 +203,28 @@
     <LegacyGameSource Include="Game\Client\Effects\BarrelThermalVisuals.cs" />
     <LegacyGameSource Include="Game\Client\Effects\WeaponEffects.cs" />
     <LegacyGameSource Include="Game\Client\Effects\Discharge.cs" />
-    <LegacyGameSource Include="Game\Client\Effects\MuzzleMount.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Muzzle\MuzzleMount.cs" />
     <LegacyGameSource Include="Game\Client\Effects\VentStream.cs" />
     <LegacyGameSource Include="Game\UI\Gunner\Foreground.cs" />
+    <LegacyGameSource Include="Game\Content\Muzzle\MuzzleContent.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Muzzle\MuzzleEffects.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Muzzle\MuzzleRendering.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Muzzle\MuzzleLighting.cs" />
+    <LegacyGameSource Include="Game\Client\Effects\Muzzle\MuzzleGeometry.cs" />
+    <LegacyGameSource Include="Game\Client\BlockVisuals.cs" />
+    <LegacyGameSource Include="Game\Client\Gunner.cs" />
+    <LegacyGameSource Include="Game\Client\Inspector.cs" />
+    <LegacyGameSource Include="Game\Client\MeshUpload.cs" />
+    <LegacyGameSource Include="Game\Client\Previews.cs" />
+    <LegacyGameSource Include="Game\Client\TurretRigs.cs" />
+    <LegacyGameSource Include="Game\Link\ProjectileLink.cs" />
+    <LegacyGameSource Include="Game\Link\WeaponLink.cs" />
+    <LegacyGameSource Include="Game\Server\Launcher.cs" />
+    <LegacyGameSource Include="Game\Server\Simulation.cs" />
+    <LegacyGameSource Include="Game\Server\StatusText.cs" />
+    <LegacyGameSource Include="Game\Server\Supply.cs" />
+    <LegacyGameSource Include="Game\Server\Topology.cs" />
+    <LegacyGameSource Include="Game\Shared\BlockReader.cs" />
     <OtherSource Include="@(Compile)" Exclude="@(LegacyGameSource)" />
     <Compile Remove="@(Compile)" />
     <Compile Include="@(LegacyGameSource);@(OtherSource)" />

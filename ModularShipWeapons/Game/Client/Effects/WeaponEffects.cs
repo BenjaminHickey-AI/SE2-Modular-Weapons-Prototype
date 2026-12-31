@@ -16,9 +16,8 @@ internal static partial class ShotVisuals
     // handles cannot be reassigned to another effect behind our back.
     internal sealed partial class WeaponEffects : IDisposable
     {
-        private enum Art { Muzzle, Strike, Spray, Blast, Steam, Puff }
+        private enum Art { Strike, Spray, Blast, Steam, Puff }
         private static readonly Guid[] ids=[
-            new("7e5569ac-4fe6-479f-959e-af2897802fb9"), // MuzzleFlash, includes light and smoke
             new("4568195d-6d2b-4011-b632-0850d452aee6"), // rifle armor
             new("177c0c54-6e81-43bf-ae8d-f90bbd97ba79"), // gatling armor
             new("21e2b44f-a116-4a47-84eb-7450f2ad989c"), // grid explosion, particle only
@@ -30,7 +29,7 @@ internal static partial class ShotVisuals
         private ParticleEffectsSessionComponent? system;
         private Vector3D eye;
         private double clock;
-        private int flashes,pairs,spawned,lit,active;
+        private int pairs,spawned,lit,active;
         private bool initialized;
         private ParticleEffectDefinition? sightMist,jetMist;
         private bool sightChecked,jetChecked;
@@ -55,7 +54,7 @@ internal static partial class ShotVisuals
         private int reported,declined;
         private void Report(Art art,bool vent,bool accepted,float size,double distance)
         {
-            if(art is not (Art.Muzzle or Art.Steam))return;
+            if(art!=Art.Steam)return;
             int bit=vent ? 1<<8 : 1<<(int)art;
             ref int mask=ref (accepted ? ref reported : ref declined);
             if((mask&bit)!=0)return;
@@ -67,8 +66,6 @@ internal static partial class ShotVisuals
         {
             internal ParticleEffectHandle? Handle;
             internal int Owner;
-            internal long Source;
-            internal float Scale;
             internal Art Type;
             internal double Start,End;
             internal Vector3D Origin,Velocity;
@@ -124,7 +121,7 @@ internal static partial class ShotVisuals
                     Dispose();return;
                 }
                 eye=ui.CameraTransform;
-                flashes=pairs=lit=0;
+                pairs=lit=0;
                 if(active!=0)UpdateActive();
                 BeginFrame(n,now);
             }
@@ -137,7 +134,6 @@ internal static partial class ShotVisuals
             if(!Available)return;
             try
             {
-                if(flashes>0)FollowFlashes();
                 int n=waiting;
                 waiting=0;
                 double now=sampleTime;
@@ -147,7 +143,7 @@ internal static partial class ShotVisuals
                 for(int i=0;i<n && spawned<VisualLimits.PerFrame;i++)
                 {
                     ref readonly var cue=ref pending[i];
-                    if(!cue.Fresh(now,ticks))continue;
+                    if(cue.Kind==CueKind.Muzzle || !cue.Fresh(now,ticks))continue;
                     var origin=WorldPoint(cue.Position);
                     var distance=(origin-eye).Length();
                     if(!double.IsFinite(distance) || distance>VisualLimits.Distance ||
@@ -169,17 +165,16 @@ internal static partial class ShotVisuals
                 if(h.IsDisposed || VisualLimits.Retire(clock,item.End,
                     (item.Origin+item.Velocity*age-eye).Length(),item.Owner!=0))
                 { Release(ref item);continue; }
-                if(item.Type==Art.Muzzle)flashes++;
-                if(item.Type is Art.Muzzle or Art.Strike or Art.Spray)lit++;
+                if(item.Type is Art.Strike or Art.Spray)lit++;
                 if(item.Owner!=0)pairs++;
                 if(item.Side!=0)MoveVent(ref item,age);
-                else if(item.Source==0 && item.Velocity.LengthSquared()>.0001)
+                else if(item.Velocity.LengthSquared()>.0001)
                     h.UpdateParent(null,new WorldTransform(item.Origin+item.Velocity*age,item.Rotation));
             }
         }
 
         private void Spawn(Art art,Vector3D origin,Vector3D direction,Vector3D velocity,
-            float scale,float speed,ColorSRGB tint,double life,int owner=0,long source=0,
+            float scale,float speed,ColorSRGB tint,double life,int owner=0,
             VentStream flow=default,Quaternion frame=default,int side=0)
         {
             if(system==null || !double.IsFinite(origin.LengthSquared()+direction.LengthSquared()+velocity.LengthSquared()) ||
@@ -187,7 +182,7 @@ internal static partial class ShotVisuals
             int first=owner==0 ? 0 : VisualLimits.Transient;
             int end=owner==0 ? VisualLimits.Transient : live.Length;
             if(owner==0 && spawned>=VisualLimits.PerFrame)return;
-            bool luminous=art is Art.Muzzle or Art.Strike or Art.Spray;
+            bool luminous=art is Art.Strike or Art.Spray;
             if(luminous && lit>=VisualLimits.Lights)return;
             int index=first;
             while(index<end && live[index].Handle!=null)index++;
@@ -205,12 +200,6 @@ internal static partial class ShotVisuals
                 var target=(Vector3)Vector3D.Normalize(direction);
                 var q=Vector3.Dot(axis,target)<-.99999f ? Quaternion.CreateFromAxisAngle(Vector3.UnitZ,MathF.PI)
                     : Quaternion.CreateFromTwoVectors(axis,target);
-                if(art==Art.Muzzle && source!=0)
-                {
-                    if(!sockets.TryGetValue(source,out var socket))return;
-                    q=socket.Orientation*axisToBore;
-                    origin=FlashOrigin(socket.Position,q,scale);
-                }
                 var pose=new WorldTransform(origin,q);
                 if(!pose.IsValidAndRotationIsNormalized(.002f))return;
                 var parameters=new ParticleEffectUserParameters { EmitterScaleMultiplier=scale,
@@ -218,7 +207,7 @@ internal static partial class ShotVisuals
                 // Native culling scales distance by emitter size and uses the
                 // character observer. Small gas jets can vanish a few metres
                 // from the turret. Use our active-camera limits for these only.
-                bool close=art is Art.Muzzle or Art.Steam;
+                bool close=art is Art.Steam;
                 var h=system.TrySpawnEffect(pose,fx,parameters,null,distanceCull:!close,isPooled:false);
                 if((h==null || h.IsDisposed) && fx==mist)
                 {
@@ -230,11 +219,10 @@ internal static partial class ShotVisuals
                 if(close)Report(art,owner!=0,h!=null && !h.IsDisposed,scale,(origin-eye).Length());
                 if(h==null || h.IsDisposed)return;
                 if(side!=0)SoftenVent(h);
-                live[index]=new(){Handle=h,Flow=flow,Frame=frame,Side=side,Type=art,Owner=owner,Source=source,Scale=scale,Origin=origin,Rotation=q,
+                live[index]=new(){Handle=h,Flow=flow,Frame=frame,Side=side,Type=art,Owner=owner,Origin=origin,Rotation=q,
                     Velocity=velocity,Start=clock,End=clock+life};
                 active++;
                 if(owner==0)spawned++;
-                if(art==Art.Muzzle)flashes++;
                 if(luminous)lit++;
             }
             catch(Exception e){if(fx==mist)mist=null;else library[(int)art]=null;Warn(art.ToString(),e);}
@@ -248,12 +236,13 @@ internal static partial class ShotVisuals
         }
         internal void Remove(int owner)
         {
+            RemoveMuzzles(owner);
             foreach(ref var item in live.AsSpan())if(item.Owner==owner)Release(ref item);
         }
         public void Dispose()
         {
             foreach(ref var item in live.AsSpan())if(item.Handle!=null)Release(ref item);
-            flashes=pairs=lit=active=0;
+            pairs=lit=active=0;
             ClearFrame();
             sightMist=jetMist=null;sightChecked=jetChecked=false;
             system=null;

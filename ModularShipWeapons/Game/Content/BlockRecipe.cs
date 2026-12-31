@@ -54,6 +54,7 @@ internal static class BlockRecipe
             foreach (var pair in BuildSet(gameDir, ModuleEntries(t), t.Name, "{G}" + t.ModelId))
                 result.Add(pair.Key, pair.Value);
         ContentRegistration.SteamContent.Append(gameDir,result);
+        ContentRegistration.MuzzleContent.Append(result);
         return result;
     }
 

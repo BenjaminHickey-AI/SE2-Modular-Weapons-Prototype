@@ -54,6 +54,7 @@ internal static partial class WeaponClient
         {
             if (!rigs.Remove(block, out var rig)) return;
             if (rig == gunner || rig==burst) ReleaseControl("turret removed");
+            effects.Remove(rig.Id);
             controls.Remove(rig.Id);
             rig.Dispose();
             Log.Write($"T100 removed instance={rig.Id}");
@@ -78,6 +79,15 @@ internal static partial class WeaponClient
             catch (Exception ex)
             {
                 ReleaseControl("control failure: " + ex.Message);
+            }
+            if(effects.Available)
+            {
+                // Active also includes an external demo. Only the actual gunner owns a sight.
+                int sight=GunnerCamera.Active!=null ? gunner?.Id ?? 0 : 0;
+                if(effects.HasIgnition)
+                    foreach(var rig in rigs.Values)
+                        if(!rig.Failed)effects.Identify(rig.Block,rig.Id,rig.Id==sight);
+                effects.RenderMuzzles(contracts,sight);
             }
             foreach (var rig in rigs.Values)
             {

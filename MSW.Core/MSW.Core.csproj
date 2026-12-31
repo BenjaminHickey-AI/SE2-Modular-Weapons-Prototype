@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <FileVersion>0.1.4.13</FileVersion>
+    <FileVersion>0.1.5.6</FileVersion>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -11,4 +11,6 @@
   <ItemGroup><EmbeddedResource Include="../Assets/Shared/Geometry/SpinesFeeding.json" LogicalName="MSW.geometry.json" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="../Assets/Blocks/Cooling/CoolantPump/Geometry.json" LogicalName="MSW.pump.json" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="../Assets/Blocks/Recoil/RecoilAbsorber/Geometry.json" LogicalName="MSW.absorber.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Muzzle.json" LogicalName="MSW.Muzzle.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../Assets/Shared/Effects/Muzzle/Runtime/Volume.bin" LogicalName="MSW.Muzzle.Volume" /></ItemGroup>
 </Project>

@@ -66,12 +66,10 @@ public class SurfaceTests
         Assert.True(VisualLimits.Flash(25)<VisualLimits.Flash(100));
     }
 
-    [Fact] public void ExternalDischargeBoostLeavesSightAtUnity()
+    [Fact] public void SightLimitsDischargeAndPreservesSteam()
     {
-        var sight=DischargeProfile.For(true);
-        var world=DischargeProfile.For(false);
-        Assert.Equal(1,sight.FlashScale);
-        Assert.Equal(3.85f,VisualLimits.Flash(100)*world.FlashScale,.0001f);
+        Assert.InRange(MuzzleProfile.SightLight,.01f,.5f);
+        Assert.InRange(MuzzleProfile.SightColor,.01f,.5f);
         Assert.Equal(94,DischargeProfile.SightVapor(false,1));
         Assert.Equal(128,DischargeProfile.SightVapor(true,1));
         Assert.Equal(0,DischargeProfile.SightVapor(true,0));

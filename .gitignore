@@ -2,6 +2,7 @@
 # Keep local instructions, memory, planning, docs, research and build output private.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/ModularShipWeapons.sln
 !/1-Build-MSW.cmd
@@ -59,6 +60,8 @@
 !/Assets/**/Runtime/*.dds
 !/Assets/**/Icon.png
 !/Assets/Shared/MSW-Icons/Category.png
+!/Assets/Shared/Effects/Muzzle/Muzzle.json
+!/Assets/Shared/Effects/Muzzle/Runtime/Volume.bin
 !/Assets/Shared/Geometry/SpinesFeeding.json
 !/Assets/Shared/Geometry/ModulePorts.json
 !/Assets/Blocks/Cooling/CoolantPump/Geometry.json

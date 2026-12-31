@@ -1,0 +1,2 @@
+# Preserve the bytes and hashes of embedded resources on Windows.
+/Assets/** -text

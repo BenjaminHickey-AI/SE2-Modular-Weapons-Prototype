@@ -1,3 +1,4 @@
+using System.Reflection;
 using Keen.VRage.Core;
 using Keen.VRage.Core.Plugins;
 using Keen.VRage.Library.Utils;
@@ -21,7 +22,7 @@ public class ModularShipWeaponsPlugin : IPlugin, IDisposable
         // bind ports or touch game/Avalonia types here.
         Log.Init("ModularShipWeapons");
         var plugin=typeof(ModularShipWeaponsPlugin).Assembly;
-        Log.Write($"Plugin loaded. MSW 3C.1 recoil build=0.1.3.5 path={plugin.Location} module={plugin.ManifestModule.ModuleVersionId}");
+        Log.Write($"Plugin loaded. MSW build={plugin.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version} path={plugin.Location} module={plugin.ManifestModule.ModuleVersionId}");
         _timer = new Timer(_ => Pump(), null, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(1));
     }
 

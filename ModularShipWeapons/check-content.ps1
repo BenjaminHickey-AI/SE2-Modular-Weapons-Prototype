@@ -21,7 +21,7 @@ $total=0
 foreach($part in $parts){$total+=$part.Identity.DefinitionSlots.Length}
 # Block group and kind are the two non-Copy entries per recipe.
 $expectedCopies=$total-2*$parts.Count
-if($Turret){$total+=4}
+if($Turret){$total+=22}
 $ammoCount=0
 $items = $recipe.GetMethod($build,[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@($game))
 # Use the partial composition before the panel replaces it with a complete builder.
@@ -314,6 +314,46 @@ try {
                [BitConverter]::ToInt32($buf,128) -ne 99 -or $atlas.Length -ne 349332){throw "Invalid steam atlas"}
         }finally{$atlas.Dispose()}
         "PASS single-particle external jet, paired sight emitter and 16-frame BC7 atlas"
+        $custom=$plugin.GetType('ModularShipWeapons.Game.ContentRegistration+MuzzleContent',$true)
+        $layers=$custom.GetField('Layers',40).GetValue($null)
+        if($layers.Length -ne 9){throw 'Muzzle layer count'}
+        foreach($layer in $layers){
+            $emitterId=$custom.GetMethod('Emitter',40).Invoke($null,@($layer))
+            $effectId=$custom.GetMethod('Effect',40).Invoke($null,@($layer))
+            $textureId=$custom.GetMethod('Texture',40).Invoke($null,@($layer))
+            $emitter=Read-Chain $merged $emitterId $items[$emitterId].Bytes
+            $fx=Read-Chain $merged $effectId $items[$effectId].Bytes
+            $row=Read-MenuValue $emitterId
+            $frames=$emitter.AnimationParameters
+            $side=if("$layer" -in 'Glow','Spark'){1}else{4}
+            $rowsInSheet=if($side -eq 1){1}else{8}
+            $size=256*$side
+            $flow=$custom.GetMethod('Texture',40).Invoke($null,@([MSW.Turrets.MuzzleLayer]::Glow))
+            if($fx.Guid -ne $effectId -or $emitter.Guid -ne $emitterId -or
+               $fx.IsLooping -or $fx.ParticleAudio -or $fx.ParticleLight.Count -or
+               $row.EmissionParameters.ParticleBurst -ne 1 -or
+               $row.TimeLines.ParticlesPerSecond.KeyFrames._data[0].Value.Value -ne 0 -or
+               $frames.NumFramesInAtlas.X -ne $side -or $frames.NumFramesInAtlas.Y -ne $rowsInSheet -or
+               $frames.NumFramesInAnimation -ne ($side*$rowsInSheet) -or $frames.TextureIsMonochromatic -or
+               $frames.TextureIsAdditive -ne ("$layer" -ne 'Smoke') -or
+               $emitter.EmitterFlags.AlwaysVisibleInFirstPersonView -or
+               !$emitter.EmitterFlags.EnableLocalSpaceSimulation -or
+               $emitter.EmitterFlags.EnableAxisOrientedBillboard -or
+               $emitter.EmitterFlags.EnableLocalRotation -ne ("$layer" -notin 'Front','Glow') -or
+               ($side -eq 4 -and ($row.AnimationParameters.FlowMapTexture -ne "{G}$flow" -or $frames.FlowMapStrength -ne 0)) -or
+               $row.AnimationParameters.AtlasTexture -ne "{G}$textureId" -or
+               (Read-MenuValue $effectId).ParticleEmitters[0].Value.Definition -ne "$emitterId" -or
+               (Test-NullableMembers $emitter) -or (Test-NullableMembers $fx)){throw "Invalid muzzle $layer"}
+            $atlas=$plugin.GetManifestResourceStream("MSW.Muzzle.$layer.dds")
+            try{
+                $atlas.ReadExactly($buf)
+                if([Text.Encoding]::ASCII.GetString($buf,0,4) -ne 'DDS ' -or
+                    [BitConverter]::ToInt32($buf,12) -ne (256*$rowsInSheet) -or [BitConverter]::ToInt32($buf,16) -ne $size -or
+                    [BitConverter]::ToInt32($buf,28) -ne 4 -or [BitConverter]::ToInt32($buf,128) -ne 99 -or
+                    [BitConverter]::ToInt32($buf,144) -ne 2 -or $atlas.Length -ne (148+87040*$side*$rowsInSheet)){throw "Invalid muzzle atlas $layer"}
+            }finally{$atlas.Dispose()}
+        }
+        "PASS nine silent muzzle pairs, anchored local quads and zero-flow animation, BC7 sRGB atlas headers"
     }
     function Test-SpineComposition($builder,[bool]$clientSide){
         $types=@(foreach($component in $builder.Components){$component.Type.Name})

@@ -59,7 +59,7 @@ public class TelescopingTests
         float previous=0;
         for(int gauge=25;gauge<=100;gauge++)
         {
-            float size=VisualLimits.Flash(gauge)*DischargeProfile.For(false).FlashScale;
+            float size=MuzzleProfile.For(gauge).Length;
             Assert.True(size>previous);
             previous=size;
             foreach(float length in new[]{1f,2.5f,5f})
@@ -77,7 +77,7 @@ public class TelescopingTests
                 }
             }
         }
-        Assert.Equal(3.85f,previous,.0001f);
+        Assert.Equal(1.60f,previous,.0001f);
     }
 
     [Fact] public void IndependentMotionAndSharedGeometry()

@@ -36,6 +36,7 @@ internal static partial class ShotVisuals
 
     private static void Draw(UI3DSessionComponent __instance)
     {
+        geometryOwner?.DrawGeometry(__instance);
         double now;
         lock (Gate)
         {

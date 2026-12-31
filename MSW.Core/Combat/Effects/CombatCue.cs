@@ -11,10 +11,8 @@ public readonly record struct CombatCue(CueKind Kind,long Source,long Shot,int O
         Shot==other.Shot && Ordinal==other.Ordinal;
 }
 
-// Scale existing native emitters only. The magnified sight has its own optical spill.
-public readonly record struct DischargeProfile(float FlashScale)
+public static class DischargeProfile
 {
-    public static DischargeProfile For(bool gunner)=>new(gunner ? 1 : 3.5f);
     public static int SightVapor(bool onset,float density)=>
         (int)((onset ? 128 : 94)*MathF.Sqrt(Math.Clamp(density,0,1)));
 }
